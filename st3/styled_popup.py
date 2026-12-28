@@ -6,7 +6,10 @@ import hashlib
 import time
 import re
 
-from plistlib import readPlistFromBytes
+try:
+	from plistlib import loads as readPlistFromBytes
+except ImportError:
+	from plistlib import readPlistFromBytes
 
 def show_popup(view, content, *args, **kwargs):
 	"""Parse the color scheme if needed and show the styled pop-up."""
